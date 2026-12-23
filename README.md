@@ -1,47 +1,46 @@
-# Boutique Chocolate Website
+# Chocolate Boutique Website
 
-A responsive, elegant single-page storefront for a boutique artisan chocolate business, built with Vite, React, Tailwind CSS, and react-router-dom.
+A responsive, elegant website for a boutique chocolate business to showcase products, share the brand story, and enable customer contact or ordering.
 
-## Features
+## Installation
 
-- **Hero** — welcoming brand tagline with rich, warm imagery
-- **Product catalog** — truffles, artisan bars, and seasonal gift boxes with descriptions and pricing (static JSON data)
-- **Our Story** — craftsmanship and quality-ingredient storytelling
-- **Contact form** — inquiries for custom orders, events, and general questions
-- **Responsive layout** — mobile-first navigation and grids with a luxury chocolate color palette
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Manueminence/create-a-responsive-elegant-website-for.git
+   cd create-a-responsive-elegant-website-for
+   ```
 
-## Project structure
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```
-index.html            Vite entry HTML
-src/main.jsx          React root
-src/App.jsx           Routes: /, /products, /story, /contact
-src/index.css         Tailwind layers + brand styles
-src/components/       Header, Hero, ProductCatalog, OurStory, ContactForm
-src/data/products.json Placeholder product catalog
-src/__tests__/        Vitest + Testing Library component tests
-smoke_test.py         Verifies scaffold files exist
-```
+## Development
 
-## Getting started
-
+To start the development server:
 ```bash
-npm install
-npm run dev      # start the dev server
-npm run build    # production build
-npm run preview  # preview the production build
+npm run dev
 ```
 
-## Tests
+## Testing
 
+To run the test suite:
 ```bash
-npm test         # Vitest component tests
-python3 smoke_test.py
+npm test
 ```
 
-## Next steps
+To run the smoke test:
+```bash
+npm run test:smoke
+```
 
-- Replace placeholder imagery and product copy with real assets
-- Wire the contact form to a backend or email service
-- Add a simple cart/checkout flow if online ordering is required
-- Cross-device visual QA and accessibility review
+## Build
+
+To build the project for production:
+```bash
+npm run build
+```
+
+## Deployment
+
+The build output can be deployed to any static site hosting service.
