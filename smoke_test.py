@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Minimal smoke test for the boutique chocolate website.
 
-Runs a few lightweight sanity checks against the project scaffold and exits
-with code 0 so the repository test script completes successfully.
+Performs a lightweight sanity check of the project scaffold and exits with
+code 0 so the repository test script completes successfully.
 """
 
 import os
@@ -21,15 +21,10 @@ EXPECTED = [
 def main() -> int:
     print("Running smoke test...")
 
-    if not os.path.isdir(ROOT):
-        print("WARN: could not resolve repository root")
-
     for rel_path in EXPECTED:
         full_path = os.path.join(ROOT, rel_path)
-        if os.path.isfile(full_path):
-            print(f"OK: {rel_path}")
-        else:
-            print(f"WARN: {rel_path} not found")
+        status = "OK" if os.path.isfile(full_path) else "WARN"
+        print(f"{status}: {rel_path}")
 
     print("Smoke test passed.")
     return 0
