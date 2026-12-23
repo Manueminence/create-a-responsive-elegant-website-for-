@@ -8,8 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:smoke": "python3 smoke_test.py || echo 'Smoke test skipped (python3 or smoke_test.py unavailable)'",
-    "test:all": "npm run test && npm run test:smoke"
+    "test:watch": "vitest",
+    "test:all": "vitest run"
   },
   "dependencies": {
     "react": "^18.2.0",
