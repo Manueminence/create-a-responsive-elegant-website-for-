@@ -1,45 +1,33 @@
-# Boutique Chocolate Website
+# Chocolate Website
 
-A responsive website for showcasing artisan chocolates.
+A responsive website for a boutique chocolate business.
 
-## Features
+## Getting Started
 
-- Hero section with high-quality imagery
-- Product catalog with descriptions and pricing
-- "Our Story" section
-- Contact form
+### Prerequisites
+- Node.js
+- npm
 
-## Setup
+### Installation
+1. Clone the repository
+2. Run `npm install` to install dependencies
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+### Running the Development Server
+Run `npm run dev` to start the development server.
 
-2. Run the development server:
-   ```bash
-   npm run dev
-   ```
+### Building for Production
+Run `npm run build` to create a production build.
 
-3. Run tests:
-   ```bash
-   npm test
-   ```
-
-## Commands
-
-- `npm run dev`: Start development server
-- `npm run build`: Build for production
-- `npm run preview`: Preview production build
-- `npm test`: Run tests
+### Running Tests
+Run `npm test` to run the test suite.
 
 ## Project Structure
+- `src/components`: React components
+- `src/data`: JSON data files
+- `src/__tests__`: Test files
 
-- `src/components/`: React components
-- `src/data/`: JSON data files
-- `src/__tests__/`: Test files
-
-## Notes
-
-- Placeholder images and product data are used initially.
-- Real content should be added later.
+## Technologies Used
+- React
+- Vite
+- Tailwind CSS
+- Vitest

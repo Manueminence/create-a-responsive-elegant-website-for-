@@ -1,29 +1,27 @@
+import React from 'react'
 import { render, screen } from '@testing-library/react'
 import ProductCatalog from '../components/ProductCatalog'
 
 jest.mock('../data/products.json', () => [
   {
     id: 1,
-    name: 'Dark Truffle',
-    description: 'A rich, velvety dark chocolate truffle with a hint of espresso.',
-    price: '$3.99',
-    image: '/placeholder-truffle.jpg'
+    name: 'Dark Chocolate Truffles',
+    description: 'Decadent dark chocolate truffles made with the finest cocoa beans.',
+    price: 12.99,
+    image: '/placeholder-truffles.jpg'
   },
   {
     id: 2,
-    name: 'Artisan Bar',
-    description: 'Handcrafted chocolate bar with a blend of premium ingredients.',
-    price: '$5.99',
+    name: 'Artisan Chocolate Bar',
+    description: 'Handcrafted chocolate bar with a rich, smooth flavor.',
+    price: 8.99,
     image: '/placeholder-bar.jpg'
   }
 ])
 
-describe('ProductCatalog', () => {
-  it('renders the product catalog with products', () => {
-    render(<ProductCatalog />)
-
-    expect(screen.getByText('Our Products')).toBeInTheDocument()
-    expect(screen.getByText('Dark Truffle')).toBeInTheDocument()
-    expect(screen.getByText('Artisan Bar')).toBeInTheDocument()
-  })
+test('renders ProductCatalog component', () => {
+  render(<ProductCatalog />)
+  expect(screen.getByText('Our Products')).toBeInTheDocument()
+  expect(screen.getByText('Dark Chocolate Truffles')).toBeInTheDocument()
+  expect(screen.getByText('Artisan Chocolate Bar')).toBeInTheDocument()
 })

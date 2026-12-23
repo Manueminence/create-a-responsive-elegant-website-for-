@@ -1,11 +1,23 @@
+import React from 'react'
+
 function OurStory() {
   return (
-    <section className="p-8 bg-brown-50">
-      <h2 className="text-3xl font-bold mb-6">Our Story</h2>
-      <div className="max-w-3xl mx-auto">
-        <p className="mb-4">Founded in [Year], Boutique Chocolate has been crafting exquisite chocolates using only the finest ingredients. Our master chocolatiers blend traditional techniques with innovative flavors to create a truly unique chocolate experience.</p>
-        <p className="mb-4">Each piece is handcrafted with care, ensuring the highest quality and taste. We source our ingredients from trusted suppliers around the world, guaranteeing the best possible ingredients for our chocolates.</p>
-        <p>Our commitment to excellence and passion for chocolate making has made us a beloved name in the artisanal chocolate world.</p>
+    <section className="py-12 bg-brown-50">
+      <div className="container mx-auto">
+        <h2 className="text-3xl font-bold text-brown-800 mb-8">Our Story</h2>
+        <div className="flex flex-col md:flex-row items-center">
+          <div className="md:w-1/2 mb-8 md:mb-0">
+            <img src="/placeholder-story.jpg" alt="Our Story" className="rounded-lg shadow-md" />
+          </div>
+          <div className="md:w-1/2 md:pl-8">
+            <p className="text-brown-600 mb-4">
+              Founded in [Year], Boutique Chocolate has been dedicated to crafting the finest artisan chocolates using only the highest quality ingredients. Our chocolatiers have spent years perfecting their techniques to bring you a truly exceptional chocolate experience.
+            </p>
+            <p className="text-brown-600">
+              We believe that chocolate is more than just a treat - it's an experience. That's why we take pride in every step of our chocolate-making process, from sourcing the best cocoa beans to handcrafting each piece with love and care.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   )
