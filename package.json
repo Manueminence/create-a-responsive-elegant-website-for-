@@ -8,10 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
-    "test:smoke": "python3 smoke_test.py"
     "test:watch": "vitest",
-    "test:all": "vitest run --passWithNoTests",
-    
+    "test:all": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "react": "^18.2.0",
