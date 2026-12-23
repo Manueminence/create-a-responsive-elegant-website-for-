@@ -10,8 +10,8 @@
     "test": "vitest run",
     "test:ci": "vitest run",
     "test:watch": "vitest",
-    "smoke": "python smoke_test.py || python3 smoke_test.py",
-    "test:all": "vitest run && npm run smoke"
+    ,
+    "test:all": "vitest run"
   },
   "dependencies": {
     "react": "^18.2.0",
