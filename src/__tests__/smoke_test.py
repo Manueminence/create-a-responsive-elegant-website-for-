@@ -24,3 +24,25 @@ class SmokeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+# Add responsive design checks
+import pytest
+from selenium import webdriver
+
+@pytest.fixture
+def browser():
+    driver = webdriver.Chrome()
+    yield driver
+    driver.quit()
+
+def test_responsive_design(browser):
+    browser.set_window_size(320, 568)  # iPhone 5/SE
+    browser.get('http://localhost:5173')
+    assert browser.title == 'Chocolate Boutique'
+
+    browser.set_window_size(768, 1024)  # iPad
+    browser.get('http://localhost:5173')
+    assert browser.title == 'Chocolate Boutique'
+
+    browser.set_window_size(1920, 1080)  # Desktop
+    browser.get('http://localhost:5173')
+    assert browser.title == 'Chocolate Boutique'
