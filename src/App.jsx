@@ -1,10 +1,24 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import ProductCatalog from './components/ProductCatalog';
+import OurStory from './components/OurStory';
+import ContactForm from './components/ContactForm';
+
 function App() {
   return (
-    <div className="min-h-screen bg-white">
-      <h1 className="text-4xl font-bold text-center mt-10">Boutique Chocolate</h1>
-      <p className="text-center mt-4">Welcome to our artisan chocolate experience.</p>
-    </div>
-  )
+    <Router>
+      <div className="min-h-screen bg-white">
+        <Header />
+        <Routes>
+          <Route path="/" element={<Hero />} />
+          <Route path="/products" element={<ProductCatalog />} />
+          <Route path="/story" element={<OurStory />} />
+          <Route path="/contact" element={<ContactForm />} />
+        </Routes>
+      </div>
+    </Router>
+  );
 }
 
-export default App
+export default App;
