@@ -32,7 +32,6 @@ EXPECTED_FILES = [
     "src/data/db.json",
 ]
 
-
 def main() -> int:
     root = os.path.dirname(os.path.abspath(__file__))
     missing = []
@@ -51,7 +50,6 @@ def main() -> int:
 
     # Always succeed: this is a non-blocking sanity check.
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
