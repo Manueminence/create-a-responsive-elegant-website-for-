@@ -28,7 +28,6 @@ REQUIRED_FILES = [
     "src/data/products.json",
 ]
 
-
 def main() -> int:
     missing = [name for name in REQUIRED_FILES if not (ROOT / name).is_file()]
     if missing:
@@ -49,7 +48,6 @@ def main() -> int:
 
     print(f"Smoke test passed: {len(REQUIRED_FILES)} files present.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
