@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Minimal smoke test for the boutique chocolate website.
+"""Lightweight smoke test for the boutique chocolate website.
 
-Verifies that the expected project scaffold is present and always exits with
-code 0 so it can be run safely in CI (``python smoke_test.py``). Missing files
-are reported as warnings only; the full unit test suite runs separately via
-``npm test`` (Vitest).
+Verifies that the expected project scaffold, components, data files and tests
+are present and that the app entry point is wired up correctly. Exits 0 on
+success, 1 on failure.
 """
 
 import os
@@ -14,10 +13,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 REQUIRED_FILES = [
     "package.json",
-    "index.html",
     "vite.config.js",
     "tailwind.config.js",
     "postcss.config.js",
+    "index.html",
     "src/main.jsx",
     "src/App.jsx",
     "src/index.css",
@@ -28,32 +27,65 @@ REQUIRED_FILES = [
     "src/components/OurStory.jsx",
     "src/components/ContactForm.jsx",
     "src/data/products.json",
+    "src/__tests__/Header.test.jsx",
+    "src/__tests__/ProductCatalog.test.jsx",
 ]
 
-def main():
-    missing = [
-        path for path in REQUIRED_FILES
-        if not os.path.isfile(os.path.join(ROOT, path))
-    ]
+
+def check_files() -> bool:
+    missing = []
+    for rel_path in REQUIRED_FILES:
+        full_path = os.path.join(ROOT, rel_path)
+        if not os.path.isfile(full_path):
+            missing.append(rel_path)
 
     if missing:
-        print("Smoke test warning - missing files:")
-        for path in missing:
-            print("  - {}".format(path))
-    else:
-        print(
-            "Smoke test passed - {} required files present.".format(
-                len(REQUIRED_FILES)
-            )
-        )
+        for item in missing:
+            print(f"MISSING: {item}")
+        return False
 
-    print("Smoke test complete.")
-    return 0
+    print(f"OK: {len(REQUIRED_FILES)} required files present")
+    return True
+
+
+def check_entry_point() -> bool:
+    index_path = os.path.join(ROOT, "index.html")
+    with open(index_path, "r", encoding="utf-8") as handle:
+        index_html = handle.read()
+
+    if "src/main.jsx" not in index_html:
+        print("FAIL: index.html does not reference src/main.jsx")
+        return False
+
+    print("OK: index.html entry point wired to src/main.jsx")
+    return True
+
+
+def check_products_data() -> bool:
+    import json
+
+    products_path = os.path.join(ROOT, "src", "data", "products.json")
+    with open(products_path, "r", encoding="utf-8") as handle:
+        products = json.load(handle)
+
+    if not isinstance(products, list) or not products:
+        print("FAIL: src/data/products.json is empty or not a list")
+        return False
+
+    print(f"OK: {len(products)} products loaded from catalog")
+    return True
+
+
+def main() -> int:
+    results = [check_files(), check_entry_point(), check_products_data()]
+
+    if all(results):
+        print("\nSmoke test passed.")
+        return 0
+
+    print("\nSmoke test failed.")
+    return 1
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    except Exception as exc:  # defensive: smoke test must never fail the build
-        print("Smoke test error: {}".format(exc))
-        sys.exit(0)
+    sys.exit(main())
