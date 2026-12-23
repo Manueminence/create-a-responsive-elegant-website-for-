@@ -1,13 +1,13 @@
 import { render, screen } from '@testing-library/react'
-import { BrowserRouter as Router } from 'react-router-dom'
+import { BrowserRouter } from 'react-router-dom'
 import Header from '../components/Header'
 
 describe('Header', () => {
   it('renders the header with navigation links', () => {
     render(
-      <Router>
+      <BrowserRouter>
         <Header />
-      </Router>
+      </BrowserRouter>
     )
 
     expect(screen.getByText('Boutique Chocolate')).toBeInTheDocument()

@@ -2,27 +2,24 @@
   "products": [
     {
       "id": 1,
-      "name": "Dark Chocolate Truffle",
-      "description": "Rich and velvety dark chocolate truffle with a hint of sea salt.",
-      "price": 2.99,
-      "category": "truffles",
-      "image": "/images/dark-chocolate-truffle.jpg"
+      "name": "Dark Truffle",
+      "description": "A rich, velvety dark chocolate truffle with a hint of espresso.",
+      "price": "$3.99",
+      "image": "/placeholder-truffle.jpg"
     },
     {
       "id": 2,
-      "name": "Artisan Chocolate Bar",
+      "name": "Artisan Bar",
       "description": "Handcrafted chocolate bar with a blend of premium ingredients.",
-      "price": 4.99,
-      "category": "bars",
-      "image": "/images/artisan-chocolate-bar.jpg"
+      "price": "$5.99",
+      "image": "/placeholder-bar.jpg"
     },
     {
       "id": 3,
       "name": "Seasonal Gift Box",
       "description": "A beautifully packaged gift box featuring our seasonal specialties.",
-      "price": 19.99,
-      "category": "gift-boxes",
-      "image": "/images/seasonal-gift-box.jpg"
+      "price": "$24.99",
+      "image": "/placeholder-giftbox.jpg"
     }
   ]
 }
