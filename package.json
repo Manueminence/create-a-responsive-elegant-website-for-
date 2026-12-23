@@ -7,9 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "test:watch": "vitest",
-    "test:all": "vitest run --passWithNoTests"
+    "test:all": "vitest run"
   },
   "dependencies": {
     "react": "^18.2.0",
