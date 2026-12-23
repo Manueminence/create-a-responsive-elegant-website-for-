@@ -27,7 +27,6 @@ EXPECTED_FILES = [
     "src/data/products.json",
 ]
 
-
 def main() -> int:
     root = os.path.dirname(os.path.abspath(__file__))
     missing = []
