@@ -2,22 +2,49 @@
   {
     "id": 1,
     "name": "Dark Chocolate Truffles",
-    "description": "Decadent dark chocolate truffles made with the finest cocoa beans.",
+    "category": "truffles",
+    "description": "Decadent dark chocolate truffles made with the finest single-origin cocoa beans, finished with a delicate cocoa dusting.",
     "price": 12.99,
     "image": "/placeholder-truffles.jpg"
   },
   {
     "id": 2,
-    "name": "Artisan Chocolate Bar",
-    "description": "Handcrafted chocolate bar with a rich, smooth flavor.",
-    "price": 8.99,
-    "image": "/placeholder-bar.jpg"
+    "name": "Milk Chocolate Truffles",
+    "category": "truffles",
+    "description": "Silky milk chocolate truffles with a hint of vanilla bean, perfect for gifting or indulging.",
+    "price": 11.99,
+    "image": "/placeholder-truffles-milk.jpg"
   },
   {
     "id": 3,
+    "name": "70% Dark Artisan Bar",
+    "category": "bars",
+    "description": "Handcrafted 70% dark chocolate bar with a rich, smooth flavor and a satisfying snap.",
+    "price": 8.99,
+    "image": "/placeholder-bar-dark.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Sea Salt Caramel Bar",
+    "category": "bars",
+    "description": "Creamy milk chocolate bar swirled with house-made caramel and flaked sea salt.",
+    "price": 9.49,
+    "image": "/placeholder-bar-caramel.jpg"
+  },
+  {
+    "id": 5,
     "name": "Seasonal Gift Box",
-    "description": "A beautifully packaged gift box featuring our seasonal specialties.",
+    "category": "gift-boxes",
+    "description": "A beautifully packaged gift box featuring our seasonal specialties, wrapped in elegant ribbon.",
     "price": 24.99,
     "image": "/placeholder-giftbox.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Assorted Truffle Collection",
+    "category": "gift-boxes",
+    "description": "A curated selection of our finest truffles in an elegant keepsake box, ideal for special occasions.",
+    "price": 29.99,
+    "image": "/placeholder-giftbox-assorted.jpg"
   }
 ]
