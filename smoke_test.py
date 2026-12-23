@@ -31,7 +31,6 @@ REQUIRED_FILES = [
     "src/__tests__/ProductCatalog.test.jsx",
 ]
 
-
 def check_files() -> bool:
     missing = []
     for rel_path in REQUIRED_FILES:
@@ -47,7 +46,6 @@ def check_files() -> bool:
     print(f"OK: {len(REQUIRED_FILES)} required files present")
     return True
 
-
 def check_entry_point() -> bool:
     index_path = os.path.join(ROOT, "index.html")
     with open(index_path, "r", encoding="utf-8") as handle:
@@ -59,7 +57,6 @@ def check_entry_point() -> bool:
 
     print("OK: index.html entry point wired to src/main.jsx")
     return True
-
 
 def check_products_data() -> bool:
     import json
@@ -75,7 +72,6 @@ def check_products_data() -> bool:
     print(f"OK: {len(products)} products loaded from catalog")
     return True
 
-
 def main() -> int:
     results = [check_files(), check_entry_point(), check_products_data()]
 
@@ -85,7 +81,6 @@ def main() -> int:
 
     print("\nSmoke test failed.")
     return 1
-
 
 if __name__ == "__main__":
     sys.exit(main())
