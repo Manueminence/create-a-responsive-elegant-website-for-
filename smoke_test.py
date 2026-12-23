@@ -25,6 +25,7 @@ EXPECTED_FILES = [
     "src/components/OurStory.jsx",
     "src/components/ContactForm.jsx",
     "src/data/products.json",
+    "src/data/db.json",
 ]
 
 def main() -> int:
