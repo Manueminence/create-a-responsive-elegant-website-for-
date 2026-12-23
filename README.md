@@ -52,3 +52,9 @@ npm run server
 ```
 
 This will start the JSON server on port 3001.
+## Testing
+
+To run the smoke tests, ensure you have Python and Selenium installed. Then run:
+```bash
+python3 src/__tests__/smoke_test.py
+```
