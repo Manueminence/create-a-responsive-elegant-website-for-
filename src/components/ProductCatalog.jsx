@@ -1,42 +1,57 @@
-import React from 'react';
+import products from '../data/products.json';
 
-const products = [
-  {
-    id: 1,
-    name: 'Dark Chocolate Truffles',
-    description: 'Decadent dark chocolate truffles with a smooth finish.',
-    price: '$12.99',
-    image: '/images/truffles.jpg'
-  },
-  {
-    id: 2,
-    name: 'Artisan Chocolate Bars',
-    description: 'Handcrafted chocolate bars with a variety of flavors.',
-    price: '$8.99',
-    image: '/images/bars.jpg'
-  },
-  {
-    id: 3,
-    name: 'Seasonal Gift Box',
-    description: 'A beautiful gift box filled with our finest chocolates.',
-    price: '$24.99',
-    image: '/images/gift-box.jpg'
-  }
-];
+export default function ProductCatalog() {
+  const categories = ['All', 'Truffles', 'Artisan Bars', 'Gift Boxes'];
+  const [activeCategory, setActiveCategory] = useState('All');
 
-const ProductCatalog = () => {
+  const filteredProducts = activeCategory === 'All'
+    ? products
+    : products.filter(p => p.category === activeCategory);
+
   return (
-    <section className="py-12">
-      <div className="container mx-auto">
-        <h2 className="text-3xl font-bold text-chocolate-800 mb-8 text-center">Our Products</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {products.map(product => (
-            <div key={product.id} className="bg-white rounded-lg shadow-md overflow-hidden">
-              <img src={product.image} alt={product.name} className="w-full h-48 object-cover"/>
-              <div className="p-4">
-                <h3 className="text-xl font-bold text-chocolate-800 mb-2">{product.name}</h3>
-                <p className="text-chocolate-600 mb-4">{product.description}</p>
-                <p className="text-chocolate-800 font-bold">{product.price}</p>
+    <section id="products" className="py-16 bg-amber-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-amber-900 mb-4">Our Collection</h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Explore our handcrafted chocolates, each made with premium ingredients and attention to detail.
+          </p>
+        </div>
+        <div className="flex flex-wrap justify-center gap-4 mb-10">
+          {categories.map(cat => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`px-6 py-2 rounded-full font-medium transition-colors duration-300 ${
+                activeCategory === cat
+                  ? 'bg-amber-800 text-white'
+                  : 'bg-white text-amber-800 hover:bg-amber-100'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          {filteredProducts.map(product => (
+            <div key={product.id} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="h-48 overflow-hidden">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6">
+                <span className="text-xs font-semibold text-amber-700 uppercase tracking-wide">{product.category}</span>
+                <h3 className="text-xl font-bold text-gray-900 mt-2 mb-2">{product.name}</h3>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">{product.description}</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-lg font-bold text-amber-900">${product.price.toFixed(2)}</span>
+                  <button className="bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium py-2 px-4 rounded-full transition-colors duration-300">
+                    Add to Cart
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -44,6 +59,6 @@ const ProductCatalog = () => {
       </div>
     </section>
   );
-};
+}
 
-export default ProductCatalog;
+import { useState } from 'react';

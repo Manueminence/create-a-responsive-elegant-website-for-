@@ -1,100 +1,122 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-const ContactForm = () => {
+export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    subject: '',
     message: ''
   });
+  const [status, setStatus] = useState('idle');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prevState => ({
-      ...prevState,
-      [name]: value
-    }));
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    const formData = {
-      name: e.target.name.value,
-      email: e.target.email.value,
-      message: e.target.message.value
-    };
-
+    setStatus('submitting');
     try {
-      const response = await fetch('http://localhost:3001/submissions', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
-
       if (response.ok) {
-        alert('Message sent successfully!');
-        e.target.reset();
+        setStatus('success');
+        setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
-        alert('Failed to send message.');
+        setStatus('error');
       }
-    } catch (error) {
-      console.error('Error:', error);
-      alert('An error occurred while sending the message.');
+    } catch {
+      setStatus('error');
     }
-  };
-    e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
   };
 
   return (
-    <section className="py-12">
-      <div className="container mx-auto">
-        <h2 className="text-3xl font-bold text-chocolate-800 mb-8 text-center">Contact Us</h2>
-        <form onSubmit={handleSubmit} className="max-w-lg mx-auto">
-          <div className="mb-4">
-            <label htmlFor="name" className="block text-chocolate-800 font-bold mb-2">Name</label>
+    <section id="contact" className="py-16 bg-amber-50">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-amber-900 mb-4">Get in Touch</h2>
+          <p className="text-gray-600">
+            Have a question, custom order request, or event inquiry? We'd love to hear from you.
+          </p>
+        </div>
+        <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-md p-8 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+                placeholder="Your name"
+              />
+            </div>
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+                placeholder="your@email.com"
+              />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">Subject</label>
             <input
               type="text"
-              id="name"
-              name="name"
-              value={formData.name}
+              id="subject"
+              name="subject"
+              value={formData.subject}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-chocolate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-chocolate-500"
               required
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+              placeholder="How can we help?"
             />
           </div>
-          <div className="mb-4">
-            <label htmlFor="email" className="block text-chocolate-800 font-bold mb-2">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full px-3 py-2 border border-chocolate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-chocolate-500"
-              required
-            />
-          </div>
-          <div className="mb-4">
-            <label htmlFor="message" className="block text-chocolate-800 font-bold mb-2">Message</label>
+          <div>
+            <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">Message</label>
             <textarea
               id="message"
               name="message"
               value={formData.message}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-chocolate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-chocolate-500"
-              rows="5"
               required
+              rows={5}
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+              placeholder="Tell us about your inquiry..."
             ></textarea>
           </div>
-          <button type="submit" className="bg-chocolate-800 text-white px-6 py-3 rounded-full hover:bg-chocolate-700 transition duration-300">Send Message</button>
+          {status === 'success' && (
+            <div className="bg-green-100 text-green-800 px-4 py-3 rounded-lg">
+              Thank you! Your message has been sent successfully.
+            </div>
+          )}
+          {status === 'error' && (
+            <div className="bg-red-100 text-red-800 px-4 py-3 rounded-lg">
+              Something went wrong. Please try again later.
+            </div>
+          )}
+          <button
+            type="submit"
+            disabled={status === 'submitting'}
+            className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-amber-400 text-white font-semibold py-3 px-8 rounded-full transition-colors duration-300"
+          >
+            {status === 'submitting' ? 'Sending...' : 'Send Message'}
+          </button>
         </form>
       </div>
     </section>
   );
-};
-
-export default ContactForm;
+}
