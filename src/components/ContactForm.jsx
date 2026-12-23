@@ -1,92 +1,72 @@
-import React, { useState } from 'react';
+import { useState } from 'react'
 
-const ContactForm = () => {
+function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
-  });
-
-  const [errors, setErrors] = useState({});
+  })
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target
     setFormData(prevState => ({
       ...prevState,
       [name]: value
-    }));
-  };
-
-  const validate = () => {
-    const newErrors = {};
-    if (!formData.name) newErrors.name = 'Name is required';
-    if (!formData.email) {
-      newErrors.email = 'Email is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Email is invalid';
-    }
-    if (!formData.message) newErrors.message = 'Message is required';
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+    }))
+  }
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validate()) {
-      // Handle form submission
-      console.log('Form submitted:', formData);
-    }
-  };
+    e.preventDefault()
+    // Form submission logic here
+    console.log('Form submitted:', formData)
+  }
 
   return (
-    <div className="max-w-md mx-auto p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-6 text-center">Contact Us</h2>
-      <form onSubmit={handleSubmit}>
-        <div className="mb-4">
-          <label htmlFor="name" className="block text-gray-700 font-bold mb-2">Name</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            className={`w-full px-3 py-2 border rounded-lg ${errors.name ? 'border-red-500' : 'border-gray-300'}`}
-          />
-          {errors.name && <p className="text-red-500 text-xs italic mt-1">{errors.name}</p>}
-        </div>
-        <div className="mb-4">
-          <label htmlFor="email" className="block text-gray-700 font-bold mb-2">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            className={`w-full px-3 py-2 border rounded-lg ${errors.email ? 'border-red-500' : 'border-gray-300'}`}
-          />
-          {errors.email && <p className="text-red-500 text-xs italic mt-1">{errors.email}</p>}
-        </div>
-        <div className="mb-6">
-          <label htmlFor="message" className="block text-gray-700 font-bold mb-2">Message</label>
-          <textarea
-            id="message"
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            className={`w-full px-3 py-2 border rounded-lg ${errors.message ? 'border-red-500' : 'border-gray-300'}`}
-            rows="4"
-          ></textarea>
-          {errors.message && <p className="text-red-500 text-xs italic mt-1">{errors.message}</p>}
-        </div>
-        <button
-          type="submit"
-          className="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline"
-        >
-          Send Message
-        </button>
-      </form>
-    </div>
-  );
-};
+    <section className="py-12">
+      <div className="container mx-auto">
+        <h2 className="text-3xl font-bold text-brown-800 mb-8">Contact Us</h2>
+        <form onSubmit={handleSubmit} className="max-w-lg mx-auto">
+          <div className="mb-4">
+            <label htmlFor="name" className="block text-brown-700 mb-2">Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className="w-full p-2 border border-brown-300 rounded"
+              required
+            />
+          </div>
+          <div className="mb-4">
+            <label htmlFor="email" className="block text-brown-700 mb-2">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="w-full p-2 border border-brown-300 rounded"
+              required
+            />
+          </div>
+          <div className="mb-4">
+            <label htmlFor="message" className="block text-brown-700 mb-2">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              className="w-full p-2 border border-brown-300 rounded"
+              rows="5"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" className="bg-brown-800 text-white px-6 py-3 rounded hover:bg-brown-700">Send Message</button>
+        </form>
+      </div>
+    </section>
+  )
+}
 
-export default ContactForm;
+export default ContactForm

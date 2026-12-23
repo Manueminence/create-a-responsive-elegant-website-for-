@@ -1,37 +1,44 @@
-# Chocolate Boutique Website
+# Boutique Chocolate Website
 
 A responsive, elegant website for a boutique chocolate business to showcase products, share the brand story, and enable customer contact or ordering.
 
 ## Installation
 
 1. Clone the repository:
-   ```bash
-   git clone https://github.com/Manueminence/create-a-responsive-elegant-website-for-.git
-   cd create-a-responsive-elegant-website-for-
+   ```sh
+   git clone https://github.com/Manueminence/create-a-responsive-elegant-website-for.git
+   cd create-a-responsive-elegant-website-for
    ```
 
 2. Install dependencies:
-   ```bash
+   ```sh
    npm install
    ```
 
-## Development
+## Running the Project
 
-Run the development server:
-```bash
+Start the development server:
+```sh
 npm run dev
 ```
 
-## Testing
+## Building for Production
 
-Run tests using:
-```bash
+Build the project for production:
+```sh
+npm run build
+```
+
+## Running Tests
+
+Run the test suite:
+```sh
 npm test
 ```
 
-## Building
+## Preview Production Build
 
-Build the project for production:
-```bash
-npm run build
+Preview the production build locally:
+```sh
+npm run preview
 ```

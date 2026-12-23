@@ -1,23 +1,13 @@
-import React from 'react';
-
-const OurStory = () => {
+function OurStory() {
   return (
-    <section className="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl mb-8">Our Story</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Handcrafted with Passion</h3>
-            <p className="text-gray-600">Our journey began with a simple passion for creating the finest chocolates. Every piece is handcrafted using only the finest ingredients, ensuring a perfect balance of flavor and texture.</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Quality Ingredients</h3>
-            <p className="text-gray-600">We source our ingredients from trusted suppliers who share our commitment to quality. From the cocoa beans to the finest sweeteners, every ingredient is carefully selected to create an exceptional chocolate experience.</p>
-          </div>
-        </div>
+    <section className="bg-brown-50 py-12">
+      <div className="container mx-auto">
+        <h2 className="text-3xl font-bold text-brown-800 mb-8">Our Story</h2>
+        <p className="text-brown-600 mb-4">Founded in 2010, Boutique Chocolate has been crafting the finest chocolates using only the highest quality ingredients. Our passion for chocolate-making drives us to create unique and delicious treats for our customers.</p>
+        <p className="text-brown-600">Each piece of chocolate is handcrafted with love and care, ensuring a premium experience with every bite.</p>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default OurStory;
+export default OurStory

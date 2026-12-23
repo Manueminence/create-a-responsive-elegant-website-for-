@@ -1,24 +1,3 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@layer base {
-  body {
-    @apply font-sans text-chocolate-900 bg-cream-50 antialiased;
-  }
-}
-
-@layer components {
-  .btn-primary {
-    @apply bg-chocolate-700 text-cream-50 px-6 py-3 rounded-full font-medium hover:bg-chocolate-800 transition-colors duration-200;
-  }
-  .btn-secondary {
-    @apply border-2 border-chocolate-700 text-chocolate-700 px-6 py-3 rounded-full font-medium hover:bg-chocolate-700 hover:text-cream-50 transition-colors duration-200;
-  }
-  .section-title {
-    @apply font-serif text-3xl md:text-4xl font-bold text-chocolate-900 mb-4;
-  }
-  .section-subtitle {
-    @apply text-lg text-chocolate-600 mb-8 max-w-2xl;
-  }
-}

@@ -1,26 +1,18 @@
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import Header from '../components/Header';
+import { render, screen } from '@testing-library/react'
+import { BrowserRouter as Router } from 'react-router-dom'
+import Header from '../components/Header'
 
 describe('Header', () => {
-  test('renders brand name', () => {
+  it('renders the header with navigation links', () => {
     render(
-      <MemoryRouter>
+      <Router>
         <Header />
-      </MemoryRouter>
-    );
-    expect(screen.getByText(/chocolate/i)).toBeInTheDocument();
-  });
+      </Router>
+    )
 
-  test('renders navigation links', () => {
-    render(
-      <MemoryRouter>
-        <Header />
-      </MemoryRouter>
-    );
-    expect(screen.getByText(/home/i)).toBeInTheDocument();
-    expect(screen.getByText(/products/i)).toBeInTheDocument();
-    expect(screen.getByText(/story/i)).toBeInTheDocument();
-    expect(screen.getByText(/contact/i)).toBeInTheDocument();
-  });
-});
+    expect(screen.getByText('Boutique Chocolate')).toBeInTheDocument()
+    expect(screen.getByText('Products')).toBeInTheDocument()
+    expect(screen.getByText('Our Story')).toBeInTheDocument()
+    expect(screen.getByText('Contact')).toBeInTheDocument()
+  })
+})

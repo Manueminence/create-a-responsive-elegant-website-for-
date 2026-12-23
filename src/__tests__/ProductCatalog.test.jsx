@@ -1,25 +1,13 @@
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import ProductCatalog from '../components/ProductCatalog';
+import { render, screen } from '@testing-library/react'
+import ProductCatalog from '../components/ProductCatalog'
 
 describe('ProductCatalog', () => {
-  test('renders section heading', () => {
-    render(
-      <MemoryRouter>
-        <ProductCatalog />
-      </MemoryRouter>
-    );
-    expect(screen.getByText(/our products/i)).toBeInTheDocument();
-  });
+  it('renders the product catalog with products', () => {
+    render(<ProductCatalog />)
 
-  test('renders product categories', () => {
-    render(
-      <MemoryRouter>
-        <ProductCatalog />
-      </MemoryRouter>
-    );
-    expect(screen.getByText(/truffles/i)).toBeInTheDocument();
-    expect(screen.getByText(/artisan bars/i)).toBeInTheDocument();
-    expect(screen.getByText(/gift boxes/i)).toBeInTheDocument();
-  });
-});
+    expect(screen.getByText('Our Products')).toBeInTheDocument()
+    expect(screen.getByText('Dark Chocolate Truffles')).toBeInTheDocument()
+    expect(screen.getByText('Artisan Chocolate Bars')).toBeInTheDocument()
+    expect(screen.getByText('Seasonal Gift Box')).toBeInTheDocument()
+  })
+})
