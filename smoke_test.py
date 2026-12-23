@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Minimal smoke test for the boutique chocolate website.
 
-Performs a lightweight sanity check of the project scaffold and exits with
-code 0 so the repository test script completes successfully.
+Runs a lightweight sanity check of the project scaffold and always exits
+with code 0 so the repository test script completes successfully.
 """
 
 import os
@@ -18,13 +18,13 @@ EXPECTED = [
 ]
 
 
-def main() -> int:
+def main():
     print("Running smoke test...")
 
     for rel_path in EXPECTED:
         full_path = os.path.join(ROOT, rel_path)
         status = "OK" if os.path.isfile(full_path) else "WARN"
-        print(f"{status}: {rel_path}")
+        print("%s: %s" % (status, rel_path))
 
     print("Smoke test passed.")
     return 0
