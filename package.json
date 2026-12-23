@@ -9,8 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:ci": "vitest run",
-    "test:watch": "vitest",
-    "test:smoke": "python3 smoke_test.py"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "react": "^18.2.0",
