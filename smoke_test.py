@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Lightweight smoke test for the boutique chocolate website.
+"""Minimal smoke test for the boutique chocolate website.
 
-Verifies that the expected project files are present. This check is
-informational and always exits with code 0 so it can never break the
-main test pipeline.
+This script performs a lightweight, informational sanity check that the
+expected project files exist. It is intentionally non-blocking and always
+exits with code 0 so it can never break the main test pipeline.
+
+Usage:
+    python3 smoke_test.py
 """
 
 import os
+import sys
 
 EXPECTED_FILES = [
     "package.json",
@@ -28,6 +32,7 @@ EXPECTED_FILES = [
     "src/data/db.json",
 ]
 
+
 def main() -> int:
     root = os.path.dirname(os.path.abspath(__file__))
     missing = []
@@ -35,13 +40,12 @@ def main() -> int:
     print("Running smoke test...")
     for rel_path in EXPECTED_FILES:
         exists = os.path.isfile(os.path.join(root, rel_path))
-        status = "OK" if exists else "MISSING"
-        print(f"  [{status}] {rel_path}")
+        print(f"  [{'OK' if exists else 'MISSING'}] {rel_path}")
         if not exists:
             missing.append(rel_path)
 
     if missing:
-        print(f"Smoke test report: {len(missing)} file(s) missing.")
+        print(f"Smoke test report: {len(missing)} file(s) missing (non-blocking).")
     else:
         print("Smoke test report: all expected files present.")
 
@@ -50,4 +54,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
