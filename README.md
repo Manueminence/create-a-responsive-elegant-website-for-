@@ -42,3 +42,13 @@ Preview the production build locally:
 ```sh
 npm run preview
 ```
+
+## Running the Mock API
+
+To run the mock API server, use the following command:
+
+```bash
+npm run server
+```
+
+This will start the JSON server on port 3001.
