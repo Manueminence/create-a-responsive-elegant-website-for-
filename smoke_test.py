@@ -19,7 +19,6 @@ REQUIRED_FILES = [
     "src/data/products.json",
 ]
 
-
 def main() -> int:
     root = os.path.dirname(os.path.abspath(__file__))
     missing = [path for path in REQUIRED_FILES if not os.path.isfile(os.path.join(root, path))]
@@ -32,7 +31,6 @@ def main() -> int:
 
     print("Smoke test passed: project scaffolding looks good.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
