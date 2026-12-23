@@ -5,61 +5,43 @@ A responsive, elegant website for a boutique chocolate business to showcase prod
 ## Installation
 
 1. Clone the repository:
-   ```bash
-   git clone https://github.com/Manueminence/create-a-responsive-elegant-website-for.git
-   cd create-a-responsive-elegant-website-for
-   ```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/Manueminence/create-a-responsive-elegant-website-for.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd create-a-responsive-elegant-website-for
+```
+
+3. Install the dependencies:
+
+```bash
+npm install
+```
 
 ## Development
 
-1. Start the development server:
-   ```bash
-   npm run dev
-   ```
+To start the development server:
 
-2. Open your browser and navigate to `http://localhost:5173`.
+```bash
+npm run dev
+```
 
 ## Testing
 
-1. Run the test suite:
-   ```bash
-   npm test
-   ```
+To run the test suite:
 
-2. To run the smoke test:
-   ```bash
-   python src/__tests__/smoke_test.py
-   ```
+```bash
+npm test
+```
 
-## Build
+## Building
 
-1. Build the project for production:
-   ```bash
-   npm run build
-   ```
+To build the project for production:
 
-2. The built files will be in the `dist` directory.
-
-## Project Structure
-
-- `src/components`: Contains all the React components.
-- `src/data`: Contains JSON data for products.
-- `src/__tests__`: Contains test files.
-- `public`: Contains static assets.
-
-## Dependencies
-
-- React
-- Tailwind CSS
-- Vite
-- react-router-dom
-- @testing-library/react
-
-## License
-
-This project is licensed under the MIT License.
+```bash
+npm run build
+```
