@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "smoke": "python3 smoke_test.py"
     "test:watch": "vitest",
     "test:ci": "vitest run",
     "smoke": "python3 smoke_test.py"
