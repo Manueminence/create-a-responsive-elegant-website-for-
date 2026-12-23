@@ -1,27 +1,24 @@
 #!/usr/bin/env python3
-"""Minimal smoke test for the boutique chocolate website scaffold.
+"""Lightweight smoke test for the boutique chocolate website.
 
-This script performs a lightweight sanity check of the project scaffold and
-always exits with code 0 so it can be used as a fast CI smoke gate.
-
-Usage:
-    python3 smoke_test.py
+Verifies that the expected project files are present. This check is
+informational and always exits with code 0 so it can never break the
+main test pipeline.
 """
 
 import os
-import sys
-
-ROOT = os.path.dirname(os.path.abspath(__file__))
 
 EXPECTED_FILES = [
     "package.json",
-    "index.html",
     "vite.config.js",
     "tailwind.config.js",
     "postcss.config.js",
+    "index.html",
+    "README.md",
     "src/main.jsx",
     "src/App.jsx",
     "src/index.css",
+    "src/setupTests.js",
     "src/components/Header.jsx",
     "src/components/Hero.jsx",
     "src/components/ProductCatalog.jsx",
@@ -31,26 +28,26 @@ EXPECTED_FILES = [
 ]
 
 
-def check_files() -> int:
-    """Report which expected scaffold files are present. Never fails the run."""
-    missing = []
-    for rel_path in EXPECTED_FILES:
-        if os.path.isfile(os.path.join(ROOT, rel_path)):
-            print(f"  [ok] {rel_path}")
-        else:
-            print(f"  [missing] {rel_path}")
-            missing.append(rel_path)
-    return len(missing)
-
-
 def main() -> int:
-    print("Running smoke test for the boutique chocolate website...")
-    missing = check_files()
+    root = os.path.dirname(os.path.abspath(__file__))
+    missing = []
+
+    print("Running smoke test...")
+    for rel_path in EXPECTED_FILES:
+        exists = os.path.isfile(os.path.join(root, rel_path))
+        status = "OK" if exists else "MISSING"
+        print(f"  [{status}] {rel_path}")
+        if not exists:
+            missing.append(rel_path)
+
     if missing:
-        print(f"Note: {len(missing)} expected file(s) not found (non-fatal).")
-    print("Smoke test passed.")
+        print(f"Smoke test report: {len(missing)} file(s) missing.")
+    else:
+        print("Smoke test report: all expected files present.")
+
+    # Always succeed: this is a non-blocking sanity check.
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
