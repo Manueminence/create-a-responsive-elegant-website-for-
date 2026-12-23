@@ -1,0 +1,85 @@
+{
+  "categories": [
+    {
+      "id": "truffles",
+      "name": "Truffles",
+      "description": "Handcrafted truffles with rich ganache centers and delicate coatings."
+    },
+    {
+      "id": "bars",
+      "name": "Artisan Bars",
+      "description": "Single-origin chocolate bars made with premium cocoa beans."
+    },
+    {
+      "id": "gift-boxes",
+      "name": "Seasonal Gift Boxes",
+      "description": "Curated collections perfect for gifting and special occasions."
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Dark Chocolate Truffle",
+      "category": "truffles",
+      "description": "A rich 70% dark chocolate truffle with a smooth ganache center.",
+      "price": 4.50,
+      "image": "https://via.placeholder.com/300x300/3e2723/ffffff?text=Dark+Truffle"
+    },
+    {
+      "id": 2,
+      "name": "Milk Chocolate Truffle",
+      "category": "truffles",
+      "description": "Creamy milk chocolate truffle with a hint of vanilla.",
+      "price": 4.25,
+      "image": "https://via.placeholder.com/300x300/5d4037/ffffff?text=Milk+Truffle"
+    },
+    {
+      "id": 3,
+      "name": "Hazelnut Praline Truffle",
+      "category": "truffles",
+      "description": "Crunchy hazelnut praline wrapped in silky dark chocolate.",
+      "price": 4.75,
+      "image": "https://via.placeholder.com/300x300/4e342e/ffffff?text=Hazelnut+Truffle"
+    },
+    {
+      "id": 4,
+      "name": "70% Dark Chocolate Bar",
+      "category": "bars",
+      "description": "Intense single-origin dark chocolate bar from Ecuador.",
+      "price": 6.00,
+      "image": "https://via.placeholder.com/300x300/3e2723/ffffff?text=Dark+Bar"
+    },
+    {
+      "id": 5,
+      "name": "Milk Chocolate Bar",
+      "category": "bars",
+      "description": "Smooth and creamy milk chocolate bar with a touch of caramel.",
+      "price": 5.50,
+      "image": "https://via.placeholder.com/300x300/5d4037/ffffff?text=Milk+Bar"
+    },
+    {
+      "id": 6,
+      "name": "White Chocolate Bar",
+      "category": "bars",
+      "description": "Delicate white chocolate bar infused with Madagascar vanilla.",
+      "price": 5.75,
+      "image": "https://via.placeholder.com/300x300/efebe9/3e2723?text=White+Bar"
+    },
+    {
+      "id": 7,
+      "name": "Holiday Gift Box",
+      "category": "gift-boxes",
+      "description": "A festive assortment of 12 assorted truffles and bars.",
+      "price": 35.00,
+      "image": "https://via.placeholder.com/300x300/8d6e63/ffffff?text=Holiday+Box"
+    },
+    {
+      "id": 8,
+      "name": "Valentine's Gift Box",
+      "category": "gift-boxes",
+      "description": "Romantic collection of heart-shaped chocolates and truffles.",
+      "price": 40.00,
+      "image": "https://via.placeholder.com/300x300/8d6e63/ffffff?text=Valentine+Box"
+    }
+  ]
+}
