@@ -1,33 +1,47 @@
-# Chocolate Website
+# Boutique Chocolate Website
 
-A responsive website for a boutique chocolate business.
+A responsive, elegant single-page storefront for a boutique artisan chocolate business, built with Vite, React, Tailwind CSS, and react-router-dom.
 
-## Getting Started
+## Features
 
-### Prerequisites
-- Node.js
-- npm
+- **Hero** — welcoming brand tagline with rich, warm imagery
+- **Product catalog** — truffles, artisan bars, and seasonal gift boxes with descriptions and pricing (static JSON data)
+- **Our Story** — craftsmanship and quality-ingredient storytelling
+- **Contact form** — inquiries for custom orders, events, and general questions
+- **Responsive layout** — mobile-first navigation and grids with a luxury chocolate color palette
 
-### Installation
-1. Clone the repository
-2. Run `npm install` to install dependencies
+## Project structure
 
-### Running the Development Server
-Run `npm run dev` to start the development server.
+```
+index.html            Vite entry HTML
+src/main.jsx          React root
+src/App.jsx           Routes: /, /products, /story, /contact
+src/index.css         Tailwind layers + brand styles
+src/components/       Header, Hero, ProductCatalog, OurStory, ContactForm
+src/data/products.json Placeholder product catalog
+src/__tests__/        Vitest + Testing Library component tests
+smoke_test.py         Verifies scaffold files exist
+```
 
-### Building for Production
-Run `npm run build` to create a production build.
+## Getting started
 
-### Running Tests
-Run `npm test` to run the test suite.
+```bash
+npm install
+npm run dev      # start the dev server
+npm run build    # production build
+npm run preview  # preview the production build
+```
 
-## Project Structure
-- `src/components`: React components
-- `src/data`: JSON data files
-- `src/__tests__`: Test files
+## Tests
 
-## Technologies Used
-- React
-- Vite
-- Tailwind CSS
-- Vitest
+```bash
+npm test         # Vitest component tests
+python3 smoke_test.py
+```
+
+## Next steps
+
+- Replace placeholder imagery and product copy with real assets
+- Wire the contact form to a backend or email service
+- Add a simple cart/checkout flow if online ordering is required
+- Cross-device visual QA and accessibility review
