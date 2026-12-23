@@ -30,7 +30,6 @@ REQUIRED_FILES = [
     "src/data/products.json",
 ]
 
-
 def main():
     missing = [
         path for path in REQUIRED_FILES
